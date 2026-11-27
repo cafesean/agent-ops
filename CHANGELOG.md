@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.6
+- Fixed: check-plugin no longer FAILs on `skills/_shared/` (a shared reference folder, not a skill); folders starting with `_` are skipped.
+
 ## 0.8.5
 - Chief Step 0: `/reload-plugins` at takeover (sent to its own pane), and to long-lived sessions (leads, release owner) after each plugin release, so skills and hooks match the installed version.
 

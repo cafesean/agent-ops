@@ -144,6 +144,9 @@ def main(argv):
             sk = os.path.join(sdir, d, "SKILL.md")
             if not os.path.isdir(os.path.join(sdir, d)):
                 continue
+            if d.startswith("_"):
+                # shared reference folder (e.g. skills/_shared), read by skills; not a skill
+                continue
             where = f"skills/{d}/SKILL.md"
             if not os.path.isfile(sk):
                 out("FAIL", f"{where}: missing")
