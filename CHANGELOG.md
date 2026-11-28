@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.10 — 2026-11-28
+- Changed: removed the one-case health line; the public-repo rule is stated once in the update-references merge step.
+
 ## 0.8.9 — 2026-11-28
 - Changed: no-health-term rule scoped to public repos and docs shared outside the team; private plugins not covered.
 
