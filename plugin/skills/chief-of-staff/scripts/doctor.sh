@@ -140,7 +140,7 @@ else row PASS "addon jira" "off"; fi
 
 [ -z "${COS_SPAWN_ENV_CMD:-}" ] || { set -- ${COS_SPAWN_ENV_CMD}; command -v "$1" >/dev/null 2>&1 && row PASS "spawn env command" "set (output never shown)" || row WARN "spawn env command" "COS_SPAWN_ENV_CMD not runnable: $1"; }
 
-[ "${COS_FOCUS_MODE:-0}" = 1 ] && row PASS "addon focus mode" "on" || row PASS "addon focus mode" "off"
+[ "${COS_FOCUS_MODE:-${COS_FOCUS_MODE:-0}}" = 1 ] && row PASS "addon focus mode" "on" || row PASS "addon focus mode" "off"
 
 # ---- report ----
 printf '%-4s | %-22s | %s\n' STAT CHECK DETAIL

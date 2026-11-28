@@ -37,7 +37,7 @@ OS from `uname -s`: `Darwin` = mac, `Linux` = linux (plus `WSL` line = WSL2), `M
    - Code dirs for the worker role pick: which launch dirs hold code (colon-separated; default = the first launch dir). Workers launched there get the builder rules (`COS_BUILDER_DIRS`).
    - Auto-close finished workers (`COS_REAP=1`): DONE, parked or dead workers idle ≥ 60 min are stopped through `stop.sh` (`COS_REAP_IDLE_MIN`).
    - Require reference updates at DONE (`COS_REQUIRE_REFS=1`): workers must report `refs:` (docs updated, or "none").
-   - Focus-aware mode (`COS_FOCUS_MODE=1`, see [focus-aware mode](../chief-of-staff/references/addons/focus.md)): one-screen answers, ONE Thing first, drift nudges.
+   - Focus-aware mode (`COS_FOCUS_MODE=1`, see [focus-aware mode](../chief-of-staff/references/addons/focus-continuity.md)): one-screen answers, ONE Thing first, drift nudges.
 
 ## Step 3 — Write config
 The only template is `${CLAUDE_PLUGIN_ROOT}/skills/chief-of-staff/config.example.env`.

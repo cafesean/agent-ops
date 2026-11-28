@@ -59,7 +59,7 @@ When you write or maintain skill content, a rule is placed, never appended blind
 ## Rule zero: no hosts, no secrets in a plugin
 Plugin repos are shared git repos. Anything in an agent, skill or reference file is published to every reader,
 permanently, through git history. Never write IPs, hostnames, app domains, SSH users, key file names, account or
-resource ids, tokens (not even a prefix), emails, phone numbers or personal checkout paths. Write a named
+resource ids, tokens (not even a prefix), emails, phone numbers or personal checkout paths. Never name a person's health condition either: state the reason the rule serves. Write a named
 placeholder (`<host-ip>`, `<user>`, `<repo-root>`, `<token>`) plus a pointer to where the real value lives
 (an inventory file, a secrets vault, an env var name). A secret that reached a commit is compromised: tell the
 user to rotate it, then scrub. Never silently delete. Before committing, grep touched files for IPv4 literals,
@@ -117,7 +117,7 @@ Full release path and the stale-cache gotcha: read `references/structure-and-hoo
 
 ## Verify after writing (mandatory)
 Re-read the source material (session file, code, error logs) and check the new text against it. First drafts
-miss edge cases. Run the checker. Then run the audit and verification checklists in
+miss edge cases. Run the checker, and grep the touched files case-insensitively for the health term written as `a[d]hd`. Then run the audit and verification checklists in
 `references/verification.md`.
 
 - **Delegating a plugin edit:** a skill/doc text edit, version bump or commit of a known change goes to a

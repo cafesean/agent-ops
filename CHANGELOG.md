@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.7 — 2026-11-28
+- Changed: focus-aware mode addon renamed to `references/addons/focus-continuity.md`; config key is `COS_FOCUS_MODE` (`COS_FOCUS_MODE` still read). No health term in skills or docs.
+- Added: plugin-authoring rule against naming a health condition, with a grep step.
+
 ## 0.8.6
 - Fixed: check-plugin no longer FAILs on `skills/_shared/` (a shared reference folder, not a skill); folders starting with `_` are skipped.
 

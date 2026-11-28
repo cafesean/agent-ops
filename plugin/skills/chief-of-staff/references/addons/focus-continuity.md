@@ -1,6 +1,6 @@
 # Add-on: focus-aware mode
 
-Optional. Turn it on for a user whose bottleneck is attention and continuity rather than capacity (FOCUS, heavy context-switching, many parallel projects). It tightens how the chief talks; it does not change what the chief does.
+Optional. Turn it on for a user whose bottleneck is attention and continuity rather than capacity (heavy context-switching, many parallel projects). It tightens how the chief talks; it does not change what the chief does.
 
 ## The problem it solves
 The user knows what to do. What fails is keeping the chosen priority alive long enough to act on it:

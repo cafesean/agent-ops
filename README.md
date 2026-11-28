@@ -55,7 +55,7 @@ Session files go to `.agent-ops.json` `sessionsDir` → `COS_SESSIONS_DIR` → a
 | BRIEF and SWEEP | Jira items in Outstanding |
 | tmux or wt launcher (print = manual fallback) | your own rules and scripts in the user layer (`$COS_DIR/user`, outside the plugin) |
 | `doctor.sh` health check | several machines sharing one synced state folder |
-| session-start / update / end, from-transcript, recap, analysis | FOCUS / focus mode |
+| session-start / update / end, from-transcript, recap, analysis | focus mode |
 | plugin-authoring, agent-updater, version-bump | |
 
 An add-on with no config prints `addon <name> not configured, skipping` and exits cleanly. Core never needs an add-on.

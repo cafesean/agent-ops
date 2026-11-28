@@ -18,7 +18,7 @@ The usual failure is not capacity or knowing what to do. It is **continuity**: k
 - Act when context exists. Two-way doors: proceed on the default. One-way doors: ask.
 - Finish, then log. Never two half-done things where one done thing was possible.
 
-Optional focus-aware mode (stricter one-screen rules, novelty guard): `references/addons/focus.md`.
+Optional focus-aware mode (stricter one-screen rules, novelty guard): `references/addons/focus-continuity.md`.
 
 ## The loop
 ```
@@ -268,7 +268,7 @@ Each is off by default; core never needs one.
 
 | Setting | Does |
 |---|---|
-| Focus-aware mode (`COS_FOCUS_MODE=1`) | One screen, answer first, novelty guard: `references/addons/focus.md` |
+| Focus-aware mode (`COS_FOCUS_MODE=1`, `COS_FOCUS_MODE=1` still read) | One screen, answer first, novelty guard: `references/addons/focus-continuity.md` |
 | cmux launcher (`COS_LAUNCHER=cmux`) | Workers open as panes in a cmux workspace, first hit wins: `--workspace`; task `workspace_title:` (created on first use); a chief task → `COS_CHIEF_WORKSPACE_TITLE` (CHIEF); `COS_CMUX_WORKSPACE_ROUTES` (`PATTERN=TITLE;…`, glob on name/category/lane, workspace must exist); the `COS_CMUX_WORKSPACE` pin; the workspace titled `COS_CMUX_WORKSPACE_TITLE` (chief). Task `title:` names the tab. `--dry-run` prints the rule that picked. Layout/colour helpers come from `COS_CMUX_HELPERS` when set (`references/comms.md` → *Panes*). `COS_CMUX_TMUX=1`: claude runs in its own tmux session (`COS_TMUX_SOCKET`, `COS_TMUX_BIN`) and the pane only attaches; `where:` ends `/tmux:<name>` and `stop.sh` kills the session |
 | Push alerts (`COS_NOTIFY_CMD`) | `next.sh --alert` text on stdin to your notifier; an external scheduler (cron, launchd, a scheduler agent) runs `next.sh --alert` or a headless sweep |
 
