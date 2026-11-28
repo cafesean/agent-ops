@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.9 — 2026-11-28
+- Changed: no-health-term rule scoped to public repos and docs shared outside the team; private plugins not covered.
+
 ## 0.8.8 — 2026-11-28
 - Changed: old focus-mode key name removed from text; `COS_FOCUS_MODE` is the only name in docs. Code still reads the old key.
 
