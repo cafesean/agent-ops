@@ -120,6 +120,7 @@ Re-read the source material (session file, code, error logs) and check the new t
 miss edge cases. Run the checker. For a public repo, grep the touched files case-insensitively for the health term written as `a[d]hd`. Then run the audit and verification checklists in
 `references/verification.md`.
 
+- **Audit with hidden files:** `rg --hidden -g '!.git' <term> <repo>`. Plain rg skips `.claude-plugin/` and other dot-directories, so manifest hits go missing and the count reads clean.
 - **Delegating a plugin edit:** a skill/doc text edit, version bump or commit of a known change goes to a
   `sonnet` subagent with an exact spec, never `opus` (user cost rule, 2026-10-04).
 - **Plugin scope:** keep plugins enabled at user scope; trim a folder by disabling only
