@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.12 — 2026-12-01
+- Changed: the old focus-mode key alias is gone from code; `COS_FOCUS_MODE` is the only key.
+
 ## 0.8.10 — 2026-11-28
 - Changed: removed the one-case health line; the public-repo rule is stated once in the update-references merge step.
 
