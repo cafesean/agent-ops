@@ -4,6 +4,8 @@
 # with the worker's report file, inbox tag and the current time filled in — so the ping is 5 characters and the
 # worker answers with one report line, not a recap. Any other prompt or session: no output, exit 0.
 [ -n "${COS_WORKER:-}" ] || exit 0
+# A seed (name *-seed) is pinged only to keep its cache warm: no protocol, nothing added to its context.
+case "$COS_WORKER" in *-seed) cat >/dev/null; exit 0;; esac
 INPUT=$(cat)
 case "$INPUT" in *'⟦CK⟧'*) ;; *) exit 0;; esac
 # COS_PYTHON fallbacks (python3 → python → py -3); no python at all → stay silent, never block the user
