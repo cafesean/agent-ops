@@ -8,6 +8,7 @@ printf '%s' "$INPUT" | python3 -c '
 import json, re, sys
 try: p = json.load(sys.stdin).get("prompt") or ""
 except Exception: sys.exit(0)
+if p.lstrip().startswith("\u27e6CK\u27e7"): sys.exit(0)   # a ⟦CK⟧ check-in / keep-warm ping adds nothing
 if not re.search(r"\b(agents?|roles?|guardrails?|refus\w*|reject\w*)\b", p, re.I): sys.exit(0)
 ctx = ("Agent work: facts, not refusals; the single owner decides.\n"
        "Full rule: agent-no-refusals skill (agent-ops), and the first-principle section of your agent skill.")
