@@ -18,6 +18,8 @@ the reference-update skill right after and name what it changed.
 time; never write the whole file (a sync conflict picks a winner, and a full rewrite silently drops the other
 machine's lines).
 
+- **Session file in an Obsidian vault:** give it `categories`/`topics` frontmatter and `[[wikilinks]]` to its spec, predecessor and index, and link it from an index the same turn, so no session file is an orphan (follow the vault's own linking SOP when it has one).
+
 ## Step 0: Resolve locations
 
 ```bash
