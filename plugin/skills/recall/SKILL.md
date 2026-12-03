@@ -19,7 +19,7 @@ This skill is rung 5 only — when the WORK must continue, climb back to rungs 1
 
 ```bash
 eval "$(bash "${CLAUDE_PLUGIN_ROOT}/skills/session-start/scripts/locations.sh")"
-echo "$REPO_ROOT | $SESSIONS_DIR | $SPECS_DIR | $MEMORY_DIR | $LOC_SOURCE"
+echo "$REPO_ROOT | $SESSIONS_DIR | $SPECS_DIR | $MEMORY_DIR | $DECISIONS_DIRS | $LOC_SOURCE"
 ```
 
 Order: `.agent-ops.json` (`sessionsDir`, `specsDir`, `memoryDir`) → `COS_*_DIR` in the agent-ops
@@ -48,6 +48,7 @@ start the work. Skipping the sweep is how settled facts get missed.
 
 ## Where knowledge lives (search in authority order)
 
+0. **Decision records** in `$DECISIONS_DIRS` (colon-separated; `decisionsDirs` in `.agent-ops.json`, `COS_DECISIONS_DIRS` in the config, else `$COS_DIR/master-list`, `steering`, `teams`): the owner's decisions as minute ids (`*.minutes.md`), their verbatim words (steering files) and team RULES files. Search these FIRST for "did we decide / what did we agree / was this requested". Cite the minute id (`m<N>`) or steering item, then name the skill § that holds the rule today and read it there: the minute is evidence, the skill is the live rule. A choice about tests, proofs, prices or approvals is checked here before it is made.
 1. **CLAUDE.md** (per repo): standing rules and architecture. Highest trust.
 2. **Memory notes**: durable facts, gotchas, feedback.
 3. **Specs** in `$SPECS_DIR`: designs and decisions. Demote anything marked `SUPERSEDED` or `PARKED`.
@@ -65,7 +66,8 @@ Use code search only to confirm a pointer an artifact gave you.
 
 1. **Identify intent and topic.** Turn the question into keywords and, if known, a topic tag.
 2. **Scan, ranked by authority then recency.**
-   `rg -l "<keywords>" "$SESSIONS_DIR" "$SPECS_DIR" "$REPO_ROOT/CLAUDE.md" "$MEMORY_DIR"` (drop `$MEMORY_DIR` when empty).
+   `IFS=: read -r -a DEC <<<"$DECISIONS_DIRS"` (bash; the dirs can hold spaces), then
+   `rg -l --hidden "<keywords>" "${DEC[@]}" "$SESSIONS_DIR" "$SPECS_DIR" "$REPO_ROOT/CLAUDE.md" "$MEMORY_DIR"` (drop `$MEMORY_DIR` and `DEC` when empty; `--hidden` reaches the KIV rows kept in `.<line>.json`).
    Session files are date-prefixed (`YYYY-MM-DD-[tag]-desc.md`); prefer recent ones.
    Frontmatter `topics:` and `tags:` are a strong signal.
 3. **Open the matching section, not the whole file.** Jump to the `##` heading that fits:
