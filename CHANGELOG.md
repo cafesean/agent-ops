@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.16 — 2026-12-04
+- Fixed: cos-ck.sh is active only with the agent-ops config, like the other cos-* hooks, so a Mac that also runs the chief-of-staff plugin gets the check-in protocol once.
+
 ## 0.8.12 — 2026-12-01
 - Changed: the old focus-mode key alias is gone from code; `COS_FOCUS_MODE` is the only key.
 

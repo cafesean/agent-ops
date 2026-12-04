@@ -4,6 +4,9 @@
 # with the worker's report file, inbox tag and the current time filled in — so the ping is 5 characters and the
 # worker answers with one report line, not a recap. Any other prompt or session: no output, exit 0.
 [ -n "${COS_WORKER:-}" ] || exit 0
+# Like every agent-ops cos-* hook: active only with the agent-ops config. A Mac that runs the chief-of-staff plugin
+# registers its own cos-ck.sh; without this gate the check-in protocol is injected twice.
+[ -f "${AGENT_OPS_CONFIG:-$HOME/.claude/agent-ops/config.env}" ] || exit 0
 # A seed (name *-seed) is pinged only to keep its cache warm: no protocol, nothing added to its context.
 case "$COS_WORKER" in *-seed) cat >/dev/null; exit 0;; esac
 INPUT=$(cat)
