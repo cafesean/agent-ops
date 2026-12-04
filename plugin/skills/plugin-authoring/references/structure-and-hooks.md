@@ -57,6 +57,10 @@ Shapes that silently never fire (the loader ignores them, no error):
 
 Copy a known-good hooks file from a working plugin rather than writing one from memory.
 
+To prove a hook's additionalContext reached the model, read the transcript JSONL for an entry of type `attachment`
+whose `attachment.type` is `hook_additional_context` and whose `attachment.content` holds your text. A `hook_success`
+line only proves the hook ran.
+
 ## Cross-platform scripts
 Hooks and bundled scripts run under bash on macOS, Linux, WSL and Git Bash on Windows.
 - LF line endings (add `*.sh text eol=lf` to `.gitattributes`); tolerate CRLF when reading config.
@@ -83,6 +87,11 @@ version directory.
 Gotcha: a long-running script (a KeepAlive LaunchAgent, a daemon loop) that resolves the newest installed cache
 copy only at start keeps its start version until a restart, so an install never reaches it. Re-resolve the newest
 copy at each loop and re-exec into it when it changed.
+
+Gotcha: hooks load once, at session start, from that session's installed plugin version; an install does not change
+the hooks of running sessions. A feature that relies on a new or changed hook (a sender that stops using the old path,
+a guard that now denies it) detects receivers still on the old hook: the new hook leaves a marker on every fire (pid,
+version, time) and the old path stays for any receiver without a live marker. Test both cases.
 
 ## Cross-plugin references
 - Reference another plugin's skill by its qualified name `<plugin>:<skill>`.

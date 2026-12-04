@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.20 — 2026-12-04
+- Changed: plugin-authoring hooks: prove additionalContext from the transcript; new hooks must handle sessions on the old hook
+
 ## 0.8.19 — 2026-12-04
 - Changed: plugin-authoring release path: a long-running daemon re-resolves the newest cache copy each loop
 
