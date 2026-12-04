@@ -16,4 +16,10 @@ o=$(printf '%s' '{"prompt":"⟦CK⟧ no reply (agents seed)"}' | bash "$H/agent-
 [ -z "$o" ] && ok "agent-rule: silent on a ⟦CK⟧ prompt" || bad "agent-rule on ⟦CK⟧: $o"
 o=$(printf '%s' '{"prompt":"fix the agents roles"}' | bash "$H/agent-rule.sh")
 printf '%s' "$o" | grep -q additionalContext && ok "agent-rule: a real agents prompt still gets the pointer" || bad "agent-rule real prompt: $o"
+HB=$(mktemp -d)
+AGENT_OPS_CONFIG=/nonexistent COS_WORKER=m-x-lead-1 COS_HEARTBEAT_DIR="$HB" bash "$H/cos-heartbeat.sh" </dev/null
+[ ! -e "$HB/m-x-lead-1" ] && ok "cos-heartbeat: silent without the agent-ops config" || bad "cos-heartbeat ran without config"
+AGENT_OPS_CONFIG="$CFG" COS_WORKER=m-x-lead-1 COS_HEARTBEAT_DIR="$HB" bash "$H/cos-heartbeat.sh" </dev/null
+[ -e "$HB/m-x-lead-1" ] && ok "cos-heartbeat: touches with the config" || bad "cos-heartbeat with config did not touch"
+rm -rf "$HB"
 exit $fail
