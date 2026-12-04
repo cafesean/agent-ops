@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.18 — 2026-12-04
+- Changed: a plugin release no longer reloads running sessions; only an urgent fix reloads named warm sessions.
+
 ## 0.8.17 — 2026-12-04
 - Fixed: cos-heartbeat.sh is active only with the agent-ops config, like the other cos-* hooks, so a Mac that also runs the chief-of-staff plugin writes each heartbeat once.
 
