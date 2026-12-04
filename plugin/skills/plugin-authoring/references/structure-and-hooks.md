@@ -80,6 +80,10 @@ Gotcha: `/reload-plugins` never fetches. It only re-reads the local cache, so a 
 until the marketplace clone advances. Verify on disk: `ls ~/.claude/plugins/cache/<mkt>/<name>/` shows the new
 version directory.
 
+Gotcha: a long-running script (a KeepAlive LaunchAgent, a daemon loop) that resolves the newest installed cache
+copy only at start keeps its start version until a restart, so an install never reaches it. Re-resolve the newest
+copy at each loop and re-exec into it when it changed.
+
 ## Cross-plugin references
 - Reference another plugin's skill by its qualified name `<plugin>:<skill>`.
 - Links into another plugin's files break silently on renames. Verify they resolve.
