@@ -105,4 +105,5 @@ subagent transcripts, the tail verdict, Mode A and Mode B B1–B4 with Resume He
 - **Mode B writes to `$SESSIONS_DIR` with literal `[scope]` brackets** in the filename and appends to `.current-session`.
 - **Keep the filename SIMPLE — 2–4 plain words, ONE topic, no `and`, no p-numbers/story codes/status words** (B1). Mining a transcript surfaces everything that happened; do not let that leak into the name. Name it after the session's *main deliverable* and put the rest in `title:`/`tags:`/the body. `title:` is a short phrase too, not a semicolon-joined list of outcomes.
 - **Use absolute paths.** the Claude config dir may be non-default and `~` may not expand as expected (Git Bash, custom `CLAUDE_CONFIG_DIR`) — set `PROJ` first.
+- Transcript timestamps are UTC. Convert each to the user's time zone before writing it, and write the zone. Before writing a state claim (live, not live, done, blocked), check it against the task-file Reports or commits of the same window; a claim the transcript does not show directly is written as unverified.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.21 — 2026-12-05
+- session-from-transcript: convert UTC timestamps; check state claims before writing them
+
 ## 0.8.20 — 2026-12-04
 - Changed: plugin-authoring hooks: prove additionalContext from the transcript; new hooks must handle sessions on the old hook
 
