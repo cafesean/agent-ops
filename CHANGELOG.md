@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.23 — 2026-12-06
+- plugin-authoring: project-local skills shadow plugin skills of the same name; local copies are pointer stubs only
+
 ## 0.8.22 — 2026-12-06
 - plugin-authoring placement gate: check 0 rejects covered cases; evidence never in memory or task files
 
