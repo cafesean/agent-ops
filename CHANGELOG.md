@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.24 — 2026-12-06
+- plugin-authoring: move the local-skills sentence out of a wrapped line
+
 ## 0.8.23 — 2026-12-06
 - plugin-authoring: project-local skills shadow plugin skills of the same name; local copies are pointer stubs only
 

@@ -112,11 +112,12 @@ Hook schema, the anti-patterns that silently never fire, and cross-platform scri
 
 ## Where to edit, and how a change reaches users
 Edit only the plugin's source git repo. Never edit `~/.claude/plugins/marketplaces/…` or
-Skills live in plugins only. A project-local `.claude/skills/<name>` overrides the plugin skill of the same name for `/<name>`, so an old local copy silently replaces the maintained one; a local copy may only be a pointer stub that names the plugin skill.
 `~/.claude/plugins/cache/…`: the installer overwrites both, and edits there are lost. After a content change:
 bump the version in `plugin.json` and the plugin's `marketplace.json` entry together (use the `version-bump`
 skill), commit, and let the user push. (When the user's standing rule says plugin edits land at once, bump → commit → push right after the edit; see `version-bump` § Push.) Users then run `/plugin marketplace update <marketplace>`,
 `/plugin` to install, `/reload-plugins` to activate. Reload alone never fetches.
+
+Skills live in plugins only. A project-local `.claude/skills/<name>` overrides the plugin skill of the same name for `/<name>`, so an old local copy silently replaces the maintained one; a local copy may only be a pointer stub that names the plugin skill.
 
 Full release path and the stale-cache gotcha: read `references/structure-and-hooks.md` § Release path.
 
