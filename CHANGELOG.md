@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.22 — 2026-12-06
+- plugin-authoring placement gate: check 0 rejects covered cases; evidence never in memory or task files
+
 ## 0.8.21 — 2026-12-05
 - session-from-transcript: convert UTC timestamps; check state claims before writing them
 

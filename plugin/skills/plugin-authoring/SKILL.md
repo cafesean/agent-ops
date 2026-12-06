@@ -40,7 +40,11 @@ detail into context.
 
 ### Placement gate: run before adding or changing any rule in a skill
 
-When you write or maintain skill content, a rule is placed, never appended blindly. Run all six checks per rule:
+When you write or maintain skill content, a rule is placed, never appended blindly. Run all checks per rule:
+
+0. **Principle first.** A lesson a principle already decides is rejected as covered. Otherwise add the missing
+   fact to a reference, or sharpen the principle's why; a new principle only when none fits. Never append a case
+   under a principle: case rules pile up and switch principles off.
 
 1. **Owner.** Which ONE skill does the work this rule governs? The rule goes there. No skill fits → create one, or
    add a reference to the nearest owner. Never a catch-all file.
@@ -52,8 +56,8 @@ When you write or maintain skill content, a rule is placed, never appended blind
    every session needs it before its first tool call. Everything else lives in the skill; leave at most a one-line
    pointer there.
 5. **Instruction, not history.** Rule text has no dates, no quotes and no incident story; write what to do.
-   Evidence (who asked, when, what broke) goes to a memory file headed
-   `> HISTORY — rule now in <plugin:skill § section>`.
+   Evidence (who asked, when, what broke) stays with the proposal or change record, never in a memory or task
+   file: later sessions read skills, not memory.
 6. **Shortest text that changes behaviour.** Delete or rewrite the text the new rule replaces.
 
 ## Rule zero: no hosts, no secrets in a plugin
