@@ -24,6 +24,8 @@ missing config — the defaults are valid; `mkdir -p "$SESSIONS_DIR"` before wri
 
 `YYYY-MM-DD-[tag]-description.md` inside `$SESSIONS_DIR`. The square brackets are literal.
 
+Every session creates its own new file, a successor in the same lane too: never append to another session's file. Learnings are captured per session. Link the earlier file in frontmatter (`predecessor:`, `lane:`) and a Related line; the session name goes in frontmatter, not in the filename.
+
 - **tag** — short, stable kebab-case: project, repo, feature area or activity (`[web]`, `[api]`, `[billing]`, `[infra]`, `[research]`).
 - **description** — at most 4 plain words, one topic, no `and`, no ticket ids, no status words.
 
