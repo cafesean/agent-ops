@@ -34,7 +34,7 @@ Order: `.agent-ops.json` → `COS_SESSIONS_DIR`/`COS_SPECS_DIR` in the agent-ops
 
 Read `$CURRENT_SESSION` (one filename per line; several may be active). Match the `[tag]`
 to the current work or to `$ARGUMENTS`. One match → use it; ambiguous → list and ask inline.
-None → run `/agent-ops:session-start` first (no tracker yet is normal on first use). The active file is one THIS session created; a file from an earlier session (a predecessor, a lane's older file) is read, never appended to: start your own.
+None → run `/agent-ops:session-start` first (no tracker yet is normal on first use). The active file is one THIS session created; a file from an earlier session (a predecessor, a lane's older file) is read, never appended to: start your own. Why: the session file is a log to audit how things went session by session; a file shared by several sessions hides which one did what. A handover is a `## Handover` section in this same file, not a separate document.
 
 ## Step 2: Frontmatter
 
