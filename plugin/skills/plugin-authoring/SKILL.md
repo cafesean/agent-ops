@@ -59,6 +59,7 @@ When you write or maintain skill content, a rule is placed, never appended blind
    Evidence (who asked, when, what broke) stays with the proposal or change record, never in a memory or task
    file: later sessions read skills, not memory.
 6. **Shortest text that changes behaviour.** Delete or rewrite the text the new rule replaces.
+7. **Conflict scan.** Grep the whole plugin for the command, flag, number or behaviour the rule changes, and rewrite every line that still states the old behaviour in the same commit.
 
 ## Rule zero: no hosts, no secrets in a plugin
 Plugin repos are shared git repos. Anything in an agent, skill or reference file is published to every reader,
