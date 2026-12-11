@@ -45,7 +45,7 @@ If the file has no YAML frontmatter (legacy), add it per
 
 `### Update — YYYY-MM-DD HH:MM` with What Changed, Detailed Problem Analysis (when
 debugging), Implementation Details, Commit Log, Files Changed, Git Status and Commands Run.
-Exact formats: [update format](references/update-format.md). Use real timestamps (`date`).
+Exact formats and safe appending (quote bracketed paths, grep before retrying): [update format](references/update-format.md). Use real timestamps (`date`).
 
 ## Step 4: Refresh standing sections
 

@@ -67,6 +67,11 @@ The exact command and its result are high-value search keywords.)
 | `pnpm test src/api/auth` | Verify auth tests pass after refactor | 18/18 passing |
 ```
 
+## Appending safely
+
+- Quote the session file path in a variable before appending: an unquoted path with square brackets fails to glob in zsh.
+- After a reported append failure, grep the file for the update heading before retrying. The write may have landed, and a retry duplicates the block.
+
 ## Standing sections
 
 Review and refresh these after each update block. Write each as if it will be read alone.
