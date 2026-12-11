@@ -139,6 +139,11 @@ misunderstanding, and the lesson.
 ```markdown
 ## User Steering & Corrections
 
+### Violations (the user was frustrated, or corrected a rule that already existed)
+- **User said**: "(exact words)" · **rule broken**: <skill § | decision id | none yet> · **repeat**: <times this rule was broken before, from earlier session files' Violations lines> · **caught by**: user | hook | audit · **fix**: <hook or gate proposal file, or a rule proposal when no rule existed>
+
+Signal words that make a moment a violation: "I already said", "again", "why is this not understood", "failure", "stop", "how many times", or a tracked request the user raised twice.
+
 ### Corrections (agent was wrong or heading wrong direction)
 - **User said**: "(exact words)"
   - What agent did wrong, root cause, lesson
