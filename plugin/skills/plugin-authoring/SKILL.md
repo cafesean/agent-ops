@@ -35,31 +35,18 @@ Three layers, the same in every system:
 | Type reference (`references/<type>.md`) | how one module or type works or is configured differently, on a shared core | `agents` → `references/execution.md`, roles | `styles/product-reel.md` |
 | Context / instance notes | one specific case's detail, captured as it happens | `_context/<project>/` specs and wiki | per-ad notes, per-product notes |
 
-Every update-references run feeds all three: the general rule up, the type detail into its reference, the case
+Every skill update feeds all three: the general rule up, the type detail into its reference, the case
 detail into context.
 
-### Placement gate: run before adding or changing any rule in a skill
+### Placement gate
 
-When you write or maintain skill content, a rule is placed, never appended blindly. Run all checks per rule:
-
-0. **Principle first.** A lesson a principle already decides is rejected as covered. Otherwise add the missing
-   fact to a reference, or sharpen the principle's why; a new principle only when none fits. Never append a case
-   under a principle: case rules pile up and switch principles off.
-
-1. **Owner.** Which ONE skill does the work this rule governs? The rule goes there. No skill fits → create one, or
-   add a reference to the nearest owner. Never a catch-all file.
-2. **Already there?** Search the owner skill and its references for the topic. If a version exists, edit or merge
-   it. Never append a second, dated version beside the first.
-3. **Universal or type-specific?** True for every case the skill covers → SKILL.md or a general reference. True for
-   one app, customer, brand, run or type → `references/<type>.md` (layers above).
-4. **Turn-1 test.** Spawn prompt text, global `~/.claude/CLAUDE.md` and project `CLAUDE.md` take a rule only if
-   every session needs it before its first tool call. Everything else lives in the skill; leave at most a one-line
-   pointer there.
-5. **Instruction, not history.** Rule text has no dates, no quotes and no incident story; write what to do.
-   Evidence (who asked, when, what broke) stays with the proposal or change record, never in a memory or task
-   file: later sessions read skills, not memory.
-6. **Shortest text that changes behaviour.** Delete or rewrite the text the new rule replaces.
-7. **Conflict scan.** Grep the whole plugin for the command, flag, number or behaviour the rule changes, and rewrite every line that still states the old behaviour in the same commit.
+Before adding or changing any rule, check in order: (0) does a principle already decide it? then reject it as
+covered; (1) which ONE skill owns the work the rule governs? (2) is the topic already there? edit it, never
+append a second version; (3) universal (SKILL.md) or type-specific (`references/<type>.md`)? (4) must every session
+know it before its first tool call? only then CLAUDE.md, else the skill; (5) instruction, not history: no dates,
+quotes or incident story; (6) shortest text that changes behaviour; (7) grep the plugin for the old behaviour and
+rewrite every line that states it. When `dev-workflow:skill` is installed it holds the full gate, the repo map and
+the proposal flow; this paragraph is enough without it.
 
 ## Rule zero: no hosts, no secrets in a plugin
 Plugin repos are shared git repos. Anything in an agent, skill or reference file is published to every reader,
@@ -131,7 +118,7 @@ miss edge cases. Run the checker. For a public repo, grep the touched files case
 
 - **Audit with hidden files:** `rg --hidden -g '!.git' <term> <repo>`. Plain rg skips `.claude-plugin/` and other dot-directories, so manifest hits go missing and the count reads clean.
 - **Delegating a plugin edit:** a skill/doc text edit, version bump or commit of a known change goes to a
-  `sonnet` subagent with an exact spec, never `opus` (user cost rule, 2026-10-04).
+  `sonnet` subagent with an exact spec, never `opus`.
 - **Plugin scope:** keep plugins enabled at user scope; trim a folder by disabling only
   (`"enabledPlugins": {"<plugin>@<mkt>": false}` in that folder's `.claude/settings.local.json`). Removing a
   plugin from user scope silently drops it in sub-repo sessions.
