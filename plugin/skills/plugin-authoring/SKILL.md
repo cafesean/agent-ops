@@ -108,6 +108,8 @@ Skill template, naming and grouping rules, duplication checks: read `references/
 `agents/`, `skills/`, `commands/` and `hooks/hooks.json` at the plugin root are found by convention. Add a
 manifest path field only for a non-default location.
 
+A plugin is pure text (prompts, references, scripts). Never run `npm install` or `pip install` inside a plugin folder: a skill that needs dependencies installs them under `~/.cache/<plugin>/<skill>/` and runs from there. Why: installs update the plugin tree, and a dependency folder inside it gets copied, synced and scanned with every install.
+
 Hook schema, the anti-patterns that silently never fire, and cross-platform script rules: read
 `references/structure-and-hooks.md`.
 
