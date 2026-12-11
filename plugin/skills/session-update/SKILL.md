@@ -12,7 +12,7 @@ worker writes at the end of each task.
 
 **Run it once, when the whole task is finished** (the user signs off or says stop), never mid-task. When
 broadcasting this rule to live workers, say "when you finish, not now". If the task produced learnings, run
-the reference-update skill right after and name what it changed.
+the wind-down step below right after and name the files it wrote.
 
 **Shared memory index:** when the memory folder is synced between machines, edit `MEMORY.md` one line at a
 time; never write the whole file (a sync conflict picks a winner, and a full rewrite silently drops the other
@@ -57,6 +57,29 @@ Decisions (why + alternatives), Next Steps. Same reference file.
 
 Update `last_updated`, append new `commits`, refresh `tags`, `status`, `sdk_touched`,
 `apps_touched`, `specs`.
+
+## Wind-down step: propose lessons
+
+Run once per wind-down, in your own context, after the session log. No subagent starts.
+
+1. List this session's lessons; drop any a skill principle already decides. A lesson left only in a Next Steps
+   or Resume block is never filed.
+2. Write one file per remaining lesson into `$COS_DIR/skill-proposals/` (`echo $COS_DIR` first; if unset, a
+   `skill-proposals/` folder beside the session files), named `<YYYY-MM-DD>-<HHMM>-<session>-<slug>.md` (`<session>` = this session's task or short name):
+   ```markdown
+   # <slug>
+   lesson: <one line>
+   evidence: <commit or file:line; else an error text or transcript fact>
+   owner: <plugin:skill § section> - <org/repo>:<path in repo>
+   proposed text: |
+     <the instruction in its shortest wording; placeholders for hosts, ids and secrets; no dates, quotes or incident story>
+   ```
+3. Idempotent: a lesson whose slug already has a file from this session writes none, so `session-update` and `session-end` called in
+   one wind-down give the same files. Print one line per file.
+4. Receipt, appended to the task file Reports: `refs: proposed <N> (<files>)`, or `refs: none (<why>)` and no file.
+
+When `dev-workflow:skill` is installed, run its propose mode instead; the format is the same. A session never
+edits a skill file itself: the file is placed by whoever owns the plugin.
 
 ## Rules
 
