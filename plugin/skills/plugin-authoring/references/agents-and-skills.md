@@ -75,6 +75,8 @@ description: Use when working on [area]. Also use when the user mentions "[t1]",
 Two sentences joined by "Also use when". Include technical terms, casual phrasings, the feature name and common
 abbreviations. 4-8 trigger phrases. Disambiguate against sibling skills that overlap.
 
+The name is the one obvious word a person would type for the job (`deploy`, not `release-train-ops`), and that skill owns everything the job needs across products (deploy covers web apps, services and agent config). Never split one job over skills with unrelated names: a user who types the obvious word must land on the whole job.
+
 ## Skill body template
 ```markdown
 # [Feature area]
