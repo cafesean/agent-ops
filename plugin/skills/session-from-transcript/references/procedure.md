@@ -56,7 +56,8 @@ Record types — **only `user` and `assistant` carry the conversation**; the res
 | `user` | human prompts AND tool results AND slash-command expansions |
 | `custom-title` | **user-set** session title in `.customTitle` — this is what "the session titled X" refers to; **wins over `ai-title`**; take the last |
 | `ai-title` | auto-generated title in `.aiTitle` (many — dedupe, take last); fallback when no `custom-title` |
-| `attachment` / `mode` / `system` / `last-prompt` / `queue-operation` / `file-history-snapshot` | session metadata (skip) |
+| `attachment` / `mode` / `system` / `last-prompt` / `queue-operation` / `file-history-snapshot` | session metadata (skip), except below |
+| `attachment` with `attachment.type` = `queued_command` | a user message sent mid-turn (text in `.attachment.prompt`): include it when mining user messages; skip ones whose `commandMode` is `task-notification` (tool-completion notices) |
 
 `*.message.content` is **either a string or an array of blocks** — every recipe handles both. Blocks have `.type` of `text`, `tool_use`, `tool_result`.
 

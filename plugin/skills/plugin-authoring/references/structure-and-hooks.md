@@ -61,6 +61,8 @@ To prove a hook's additionalContext reached the model, read the transcript JSONL
 whose `attachment.type` is `hook_additional_context` and whose `attachment.content` holds your text. A `hook_success`
 line only proves the hook ran.
 
+A hook whose bypass is a marker the model types itself stops accidents only: document it as accident-only and put the hard control in the rule text. Never claim a hook enforces what the model can bypass.
+
 ## Cross-platform scripts
 Hooks and bundled scripts run under bash on macOS, Linux, WSL and Git Bash on Windows.
 - LF line endings (add `*.sh text eol=lf` to `.gitattributes`); tolerate CRLF when reading config.
@@ -87,6 +89,8 @@ version directory.
 Gotcha: a long-running script (a KeepAlive LaunchAgent, a daemon loop) that resolves the newest installed cache
 copy only at start keeps its start version until a restart, so an install never reaches it. Re-resolve the newest
 copy at each loop and re-exec into it when it changed.
+
+Before disabling an old plugin, list every hook registration in its newest installed version (event, matcher, script), map each to a hook in the new plugin, and re-run that diff right before the disable: hooks added to the old plugin meanwhile are otherwise lost.
 
 Gotcha: hooks load once, at session start, from that session's installed plugin version; an install does not change
 the hooks of running sessions. A feature that relies on a new or changed hook (a sender that stops using the old path,
