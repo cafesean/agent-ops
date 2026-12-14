@@ -215,6 +215,7 @@ Detail: `references/tokens-and-sessions.md`.
 - Never re-message a subagent idle > 5 min or a session idle > 1 h (cold cache). Spawn fresh and point it at files.
 - Near the context limit: write a handoff and spawn a successor rather than compacting a critical run. Measure with `ctx.py` first.
 - **Continuity ladder** — cheapest rung first: 1 SendMessage a live session · 2 `--resume` one stopped < `COS_CONTINUITY_MIN` ago · 3 `--continues` from its session file · 4 mine its transcript with a cheap subagent · 5 recall from logs and the knowledge base. spawn.sh exit 6 enforces rungs 1-2 (`--fresh-ok` overrides). Detail: `references/orchestration.md` → *Continuation*.
+- Only essential sessions run overnight. Start no desk or session without work for it. A session with no open units parks (Resume Here, `status: parked`) instead of idling.
 
 ## Critical rules
 
