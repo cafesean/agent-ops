@@ -17,7 +17,8 @@ Live subagent count — source: the subagent transcripts of LIVE sessions only.
 
 Budget pass (a lane the chief cleared): $COS_DIR/budget-pass/<COS_WORKER> with lines `slots: N`, `expires: <epoch s>`,
 `by:`, `why:`. Until it expires, that session runs up to N of its own live subagents through OFFLOAD and the cap
-(the same file the chief-of-staff guard reads).
+(the same file the chief-of-staff guard reads). While $COS_DIR/MODE reads outage, a session on the outage
+(task focus_epic: = the NOW.md ONE-focus epic, or outage_lane: true) gets COS_OUTAGE_PASS_SLOTS (6) the same way.
 
 Fails OPEN: any error → allow (no output). Escape: COS_ALLOW_SUBAGENT=1.
 Test overrides: FAKE_LOAD5 / FAKE_NCPU (loadgate), FAKE_SUBAGENTS (count), COS_LOAD_STATE_FILE.
@@ -123,6 +124,44 @@ def budget_pass(name):
     return None
 
 
+def outage_pass(worker):
+    """(slots, by) while $COS_DIR/MODE reads outage for a session whose task works the outage: frontmatter
+    focus_epic: equal to the NOW.md ONE-focus epic, or outage_lane: true. Slots = COS_OUTAGE_PASS_SLOTS (6)."""
+    if not worker or "/" in worker:
+        return None
+    try:
+        with open(os.path.join(os.environ.get("COS_DIR") or "", "MODE"), encoding="utf-8") as f:
+            if f.read().strip().lower() != "outage":
+                return None
+    except OSError:
+        return None
+    head = ""
+    for p in (os.environ.get("COS_REPORT_FILE") or "", os.path.join(os.environ.get("COS_DIR") or "", "tasks", worker + ".md")):
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                head = f.read(4000)
+            break
+        except OSError:
+            continue
+    fm = head.split("\n---", 1)[0] if head.startswith("---") else ""
+    lane = re.search(r"^outage_lane:\s*(true|yes)\s*$", fm, re.M | re.I)
+    fe = re.search(r"^focus_epic:\s*\"?([A-Z]{2,6}-\d+)", fm, re.M)
+    focus = ""
+    try:
+        with open(os.path.join(os.environ.get("COS_DIR") or "", "NOW.md"), encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.lstrip().startswith("ONE focus"):
+                    m = re.search(r"\b[A-Z]{2,6}-\d+\b", line)
+                    focus = m.group(0) if m else ""
+                    break
+    except OSError:
+        pass
+    if not (lane or (fe and focus and fe.group(1) == focus)):
+        return None
+    slots = int(os.environ.get("COS_OUTAGE_PASS_SLOTS") or 6)
+    return slots, "outage lane"
+
+
 def own_live(data):
     """Live subagents of the calling session only (hook input session_id + cwd)."""
     sid, cwd = data.get("session_id"), data.get("cwd")
@@ -159,7 +198,7 @@ def main():
         live = -1  # unknown → don't gate on count
     if not offload and live < cap:
         return
-    bp = budget_pass(os.environ.get("COS_WORKER", ""))
+    bp = budget_pass(os.environ.get("COS_WORKER", "")) or outage_pass(os.environ.get("COS_WORKER", ""))
     if bp:
         own = own_live(data)
         if own is not None and own < bp[0]:
