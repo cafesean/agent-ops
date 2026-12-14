@@ -15,6 +15,10 @@ Live subagent count — source: the subagent transcripts of LIVE sessions only.
   that way). Subagents run in-process, so there is no process to count; globbing every project
   costs >1 s, this path costs a few stats per live session.
 
+Budget pass (a lane the chief cleared): $COS_DIR/budget-pass/<COS_WORKER> with lines `slots: N`, `expires: <epoch s>`,
+`by:`, `why:`. Until it expires, that session runs up to N of its own live subagents through OFFLOAD and the cap
+(the same file the chief-of-staff guard reads).
+
 Fails OPEN: any error → allow (no output). Escape: COS_ALLOW_SUBAGENT=1.
 Test overrides: FAKE_LOAD5 / FAKE_NCPU (loadgate), FAKE_SUBAGENTS (count), COS_LOAD_STATE_FILE.
 """
@@ -90,6 +94,49 @@ def live_subagents():
     return n
 
 
+def pass_dirs():
+    """budget-pass dir to read: $COS_DIR's."""
+    out = []
+    for d in (os.environ.get("COS_DIR") or "",):
+        p = os.path.join(d, "budget-pass") if d else ""
+        if p and os.path.isdir(p) and os.path.realpath(p) not in [os.path.realpath(x) for x in out]:
+            out.append(p)
+    return out
+
+
+def budget_pass(name):
+    """(slots, by) from an unexpired budget-pass/<name> in pass_dirs(), else None."""
+    if not name or "/" in name:
+        return None
+    for d in pass_dirs():
+        try:
+            kv = {}
+            with open(os.path.join(d, name), encoding="utf-8") as f:
+                for line in f:
+                    k, _, v = line.partition(":")
+                    kv[k.strip().lower()] = v.strip()
+            if float(kv.get("expires") or 0) <= time.time():
+                continue
+            return int(kv.get("slots") or 0), kv.get("by") or "?"
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def own_live(data):
+    """Live subagents of the calling session only (hook input session_id + cwd)."""
+    sid, cwd = data.get("session_id"), data.get("cwd")
+    if not sid or not cwd:
+        return None
+    adir = os.path.join(CLAUDE, "projects", slug(cwd), sid, "subagents")
+    try:
+        names = os.listdir(adir)
+    except OSError:
+        return 0
+    now = time.time()
+    return sum(1 for a in names if a.endswith(".jsonl") and subagent_live(os.path.join(adir, a), now))
+
+
 def main():
     global WINDOW
     if os.environ.get("COS_ALLOW_SUBAGENT") == "1":
@@ -112,6 +159,11 @@ def main():
         live = -1  # unknown → don't gate on count
     if not offload and live < cap:
         return
+    bp = budget_pass(os.environ.get("COS_WORKER", ""))
+    if bp:
+        own = own_live(data)
+        if own is not None and own < bp[0]:
+            return  # chief-cleared lane: its own slots stand through OFFLOAD and the cap (pass by bp[1])
     why = "load5/core %.2f%s, %s live subagents (cap %d)" % (
         per, " = OFFLOAD" if offload else "", "?" if live < 0 else live, cap)
     reason = ("Machine overloaded (%s) — wait, or route heavy work as your user rules say. "
