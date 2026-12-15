@@ -122,6 +122,9 @@ miss edge cases. Run the checker. For a public repo, grep the touched files case
 - **Plugin scope:** keep plugins enabled at user scope; trim a folder by disabling only
   (`"enabledPlugins": {"<plugin>@<mkt>": false}` in that folder's `.claude/settings.local.json`). Removing a
   plugin from user scope silently drops it in sub-repo sessions.
+  - A per-launch trim: `--settings` with enabledPlugins false does not override user scope. Launch with
+    `--setting-sources project,local --settings <copy of the user settings with the off plugins false>`, and
+    prove it from the session's init event (plugin and skill counts).
 
 ## Subagents inside a skill
 A skill that spawns subagents must use the native Agent tool (explicit `subagent_type`), never shell-out
