@@ -101,7 +101,7 @@ Session paths: reuse an existing `_ai/sessions` / `_context` layout before falli
 
 ## 0.5.1 — 2026-10-07
 Key proxy is macOS only.
-- `install.sh` drops the untested Linux/systemd branch and refuses on any other OS; the add-on stays off there.
+- `install.sh` drops the untested Linux/systemd branch and refuses on any other OS; the add-on is not installed there.
 - `keyproxy.md`, `secrets.md`, `init` and `doctor.sh` say so: on Linux and Windows leave `COS_VAULT_PORT` unset and rely on the "use keys, never read them" rule.
 
 ## 0.5.0 — 2026-10-07
