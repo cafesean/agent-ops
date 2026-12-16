@@ -13,7 +13,7 @@ Script paths: `$S` = `${CLAUDE_PLUGIN_ROOT}/skills/chief-of-staff/scripts`.
 - [Heartbeats and check-ins](#heartbeats-and-check-ins)
 - [Asks — the Needs-you lane](#asks--the-needs-you-lane)
 - [DEPLOY-LOCK](#deploy-lock)
-- [Prod release = switches ON](#prod-release--switches-on)
+- [Prod release = shipped ON](#prod-release--shipped-on)
 - [Goal gate](#goal-gate)
 - [Charter template](#charter-template)
 - [Rules](#rules)
@@ -81,7 +81,7 @@ spawn.sh gates: `task goal:` missing or parent missing/unknown/parked → exit 2
 6. **Close** → `stop.sh <name> DONE|FAILED|STOPPED [--force] [--dry-run]`. Refuses: no `session:` since STARTED (exit 4); an open ask unless `parked` (exit 5); a foreign prefix (exit 6); DONE without `session:` + `teardown:` — plus `refs:` when `COS_REQUIRE_REFS=1`, `jira:` when Jira is configured (exit 7). Kills only its own pid and pane, never the chief or the user's sessions.
    - Also refuses: the user typed in the session within `COS_REAP_IDLE_MIN` (exit 8, `--force` only when they said it is finished); a worktree the worker made (stamped by the worktree-owner hook) is neither removed nor locked with a reason (exit 9, on DONE / STOPPED / PARKED / HANDOFF); HANDOFF without `refs:` or with a Monitor still running (exit 7).
    - **Never just kill a worker**: its subagents may be running. Stop one unasked only when it is CLEARLY done. When the user stops a session, it is stopped for good: `stop.sh` the same turn.
-   - **Auto-close (`COS_REAP=1`)**: `reap.sh` (and the cos-reap SessionEnd/Stop hook, after `COS_REAP_DELAY_S`) stops DONE, parked or dead workers idle ≥ `COS_REAP_IDLE_MIN` (default 60) through `stop.sh`, so every gate still runs. It never reaps a session the user typed in within that window, a domain lead in `$COS_DIR/LEADS`, or the chief.
+   - **Auto-close**: `reap.sh` (and the cos-reap SessionEnd/Stop hook, after `COS_REAP_DELAY_S`) stops DONE, parked or dead workers idle ≥ `COS_REAP_IDLE_MIN` (default 60) through `stop.sh`, so every gate still runs. It never reaps a session the user typed in within that window, a domain lead in `$COS_DIR/LEADS`, or the chief.
    - Refused DONE: confirm the artifact with live git, fill the gap yourself, record leftovers in STATE.md → Owed, then `--force`.
 7. **Archive** → `archive.sh` daily: tasks closed > 24 h → `_archive/` read-only; briefs beyond the newest 3 → `_archive/briefs/`. Never deletes.
 8. **State** → STATE.md lines change in the same turn as the landing (in place).
@@ -147,7 +147,7 @@ Rendered TEST → APPROVE → DECIDE, oldest first.
 - **Park rule**: an ask waiting > `$COS_PARK_MIN` min (default 50) shows `💤 park it`: the worker writes its handoff, sets `status: parked`, stops. A resume within 60 min is still cache-warm.
 - **Never stop a worker with an open ask** to meet a cap; park it. `stop.sh` exit 5 enforces it.
 - Check the charter's *Pre-authorized* list before asking; those never become asks.
-- **Every ask is verifiable**: a `check:` line (shell command; exit 0 = the ask is no longer needed) or an `evidence:` line. The ask-guard hook (`COS_ASK_GUARD`) denies an ask written into a task file without one, and an ask for something the worker can do itself (configuration, a console setting, signing in with the agent's own access).
+- **Every ask is verifiable**: a `check:` line (shell command; exit 0 = the ask is no longer needed) or an `evidence:` line. The ask-guard hook denies an ask written into a task file without one, and an ask for something the worker can do itself (configuration, a console setting, signing in with the agent's own access).
 - **NEEDS YOU = verified this turn.** `asks.py` keeps the lane true: `asks.py list` shows open asks; `asks.py check <task>` runs each `check:` and reports which are stale (`checked:` older than `COS_ASK_FRESH_H`, default 4 h); `asks.py verify <task> <id>` stamps `checked:` when the ask still stands; `asks.py close <task> <id> <reason>` closes one; `asks.py sweep` checks every open task (the chief's SWEEP runs it). A stale ask is re-checked before it is shown again, never shown from memory.
 - Never `AskUserQuestion` in a worker pane: nobody watches it and the dialog blocks the worker.
 - **A broad answer covers only what the user was shown.** "go on all" applies only to the numbered asks just shown, each read as its narrowest option. In the next reply, state the exact write or deploy the go was read as.
@@ -157,15 +157,15 @@ Rows in STATE.md `## DEPLOY-LOCK`: `| repo · env | held by | since | why / rele
 - Before promoting any repo to main/prod: add a row. Remove it when prod is verified.
 - Another holder on that repo · env → wait, and report it.
 - Promoting a shared branch ships EVERY commit on it: name the commits riding along that are not yours and get their owner's OK first.
-- With 2+ builders live, one release-owner session holds these rows, merges the shared branches, numbers migrations and deploys. Builders push their integration branch and send it `release-request: <repo> <branch@hash> <migrations> <switches> <proof>`.
+- With 2+ builders live, one release-owner session holds these rows, merges the shared branches, numbers migrations and deploys. Builders push their integration branch and send it `release-request: <repo> <branch@hash> <migrations> <config rows> <proof>`.
 
-## Prod release = switches ON
-A release that merges code but leaves its switches off is NOT done.
-- **Default = parity with dev.** Every switch ON in dev for the shipped features goes ON in prod in the SAME release: env vars, feature flags, config rows, seeds, allow-lists.
+## Prod release = shipped ON
+A release that merges code but leaves a shipped feature not live is NOT done.
+- **Default = parity with dev.** Everything live in dev for the shipped features goes live in prod in the SAME release: env vars, config rows, seeds, allow-lists. A change not ready to ship ON is finished on dev first.
 - **Report shape:** `feature | dev | prod before | prod after | proof`, each ON proven by behaviour (a run, a call, a page), not by an env list.
 - **Never say "live in prod"** until every layer is live: code, workers, migrations, env/flags, config. Name the layer that is not.
 - Money, messages to real customers, and another team's live systems wait for the user's separate word.
-- **Chief:** reject a prod-release DONE without the switch table; send it back.
+- **Chief:** reject a prod-release DONE without the parity table; send it back.
 
 ## Goal gate
 - Every task gets its OWN task goal; the broad GOALS.md goal is its parent.

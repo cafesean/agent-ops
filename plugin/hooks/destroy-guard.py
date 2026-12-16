@@ -18,7 +18,6 @@ the resource id and contain a go verb (go, yes, confirm, approve, delete, termin
 The guard catches inference by accident; the rule itself is the control.
 
 Runs through hooks/cos-py.sh (inactive without the agent-ops config). Fails OPEN on any error.
-Kill switch COS_DESTROY_GUARD=0.
 """
 import json
 import os
@@ -72,8 +71,6 @@ def named_go(cmd):
 
 
 def main():
-    if os.environ.get("COS_DESTROY_GUARD") == "0":
-        return
     data = json.load(sys.stdin)
     if data.get("tool_name") != "Bash":
         return

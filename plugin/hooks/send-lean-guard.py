@@ -15,7 +15,6 @@ The deny says where the line goes instead: the sender's own task file `## Report
 needs it). Nothing else is denied; no model call, no network.
 
 Fails OPEN on any error. Escape: `# wake-ok: <reason>` in the message, or COS_ALLOW_LEAN_SEND=1.
-Kill switch COS_SEND_LEAN_GUARD=0.
 """
 import json
 import os
@@ -52,7 +51,7 @@ WHY = {
 
 
 def main():
-    if os.environ.get("COS_ALLOW_LEAN_SEND") == "1" or os.environ.get("COS_SEND_LEAN_GUARD") == "0":
+    if os.environ.get("COS_ALLOW_LEAN_SEND") == "1":
         return
     data = json.load(sys.stdin)
     if data.get("tool_name") != "SendMessage":

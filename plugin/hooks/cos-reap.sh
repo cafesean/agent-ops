@@ -7,8 +7,7 @@
 #     `reap.sh --only NAME` in COS_REAP_DELAY_S (240) s, which runs `stop.sh NAME DONE|PARKED` with every gate
 #     (never --force): sessions are closed when they are done. The awk below is the cheap pre-check; reap.sh
 #     decides. A pane killed without a Stop (terminal quit, SIGHUP) is caught by a periodic `reap.sh` run.
-# Kill switch COS_REAP=0.
-[ -n "${COS_WORKER:-}" ] && [ "${COS_REAP:-1}" != 0 ] || exit 0
+[ -n "${COS_WORKER:-}" ] || exit 0
 case "$COS_WORKER" in *[!a-z0-9-]*) exit 0;; esac
 [ -f "${AGENT_OPS_CONFIG:-$HOME/.claude/agent-ops/config.env}" ] || exit 0
 IN=$(cat 2>/dev/null || true)

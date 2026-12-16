@@ -90,7 +90,7 @@ printf '%s\n' "$out" | grep -q "^DRY-RUN tmux (COS_CMUX_TMUX=1): $T/bin/tmux-alt
 cfg
 out=$(run --dry-run)
 ! printf '%s\n' "$out" | grep -q 'new-session' && printf '%s\n' "$out" | grep '^DRY-RUN: .* new-pane ' | grep -q 'a-docs-x\.sh' \
-  && ok "default 0: no tmux, pane runs the launch script" || bad "default off" "$out"
+  && ok "default 0: no tmux, pane runs the launch script" || bad "default 0" "$out"
 
 # 5. full spawn against the fakes: session first, then the attach pane; where gets /tmux:NAME
 cfg COS_CMUX_TMUX=1 "COS_TMUX_SOCKET=$T/sock"; newtask; clear_logs

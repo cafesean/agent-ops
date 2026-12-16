@@ -10,7 +10,7 @@ trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/cos/tasks" "$T/mono" "$T/home/.claude/sessions"
 printf 'COS_DIR=%q\n' "$T/cos" > "$T/config.env"
 export AGENT_OPS_CONFIG="$T/config.env" HOME="$T/home"
-unset COS_WORKER COS_WORKTREE_OWNER COS_WORKTREE_ROOTS COS_SPAWN_HEADLESS COS_REPORT_FILE
+unset COS_WORKER COS_WORKTREE_ROOTS COS_SPAWN_HEADLESS COS_REPORT_FILE
 export COS_HEARTBEAT_DIR="$T/cos/.heartbeat"
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 PASS=0 FAIL=0
@@ -43,11 +43,10 @@ git -C "$R" worktree add -q -b b3 "$T/mono/wt3"
 hook a-test EnterWorktree '{"name":"wt3"}' "{\"path\":\"$T/mono/wt3\"}"
 [ "$(owner_of wt3)" = a-test ] && ok "hook stamps EnterWorktree from tool_response path" || bad "hook stamps EnterWorktree"
 
-# 4. not a worker / kill switch → no stamp
+# 4. not a worker → no stamp
 git -C "$R" worktree add -q -b b4 "$T/mono/wt4"
 hook "" Bash "{\"command\":\"git -C $R worktree add -b b4 $T/mono/wt4\"}"
-COS_WORKTREE_OWNER=0 hook a-test Bash "{\"command\":\"git -C $R worktree add -b b4 $T/mono/wt4\"}"
-[ -z "$(owner_of wt4)" ] && ok "no stamp without COS_WORKER or with COS_WORKTREE_OWNER=0" || bad "no stamp for non-worker / kill switch"
+[ -z "$(owner_of wt4)" ] && ok "no stamp without COS_WORKER" || bad "no stamp for non-worker"
 
 # 5. another owner's worktree is stamped with its own name
 hook a-other Bash "{\"command\":\"git -C $R worktree add -b b4 $T/mono/wt4\"}"

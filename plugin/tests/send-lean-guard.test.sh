@@ -27,7 +27,6 @@ allow "release-request → allowed"            "RR shop fix/cart-total@0256336cd
 allow "task with okay inside → allowed"      "lead-2 → worker-5: new item: prod 7 d checkout_start has 43 refusals with NO code. Okay to start now."
 allow "long message opening with new captain → allowed" "New captain = captain-4. $(printf 'x%.0s' {1..420})"
 allow "# wake-ok: escape → allowed"          "No reply needed. # wake-ok: the user asked every lane to know now"
-COS_SEND_LEAN_GUARD=0 allow "kill switch → allowed" "ok"
 o=$(echo '{bad json' | python3 "$G"); [ $? = 0 ] && [ -z "$o" ] && ok "bad input fails open" || bad "fail open" "$o"
 o=$(echo '{"tool_name":"Bash","tool_input":{"command":"ok"}}' | python3 "$G"); [ -z "$o" ] && ok "other tool ignored" || bad "other tool" "$o"
 echo "PASS $PASS FAIL $FAIL"; [ "$FAIL" = 0 ]

@@ -48,7 +48,6 @@ CASES = [
      f"hcloud server delete {RID}  # user-named-go: {RID} yes do it", "Bash", None, True),
     ("escape without a go verb is denied (a question is not a go)",
      f"hcloud server delete {RID}  # user-named-go: {RID} what is on {RID}?", "Bash", None, True),
-    ("kill switch COS_DESTROY_GUARD=0 allows", f"hcloud server delete {RID}", "Bash", {"COS_DESTROY_GUARD": "0"}, False),
     ("non-Bash tool is ignored", f"hcloud server delete {RID}", "Write", None, False),
 ]
 

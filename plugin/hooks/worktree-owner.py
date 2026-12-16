@@ -8,12 +8,12 @@ creates with its owner, so stop.sh can verify teardown from git instead of from 
   last `cd <dir>` before it, else the hook's cwd. EnterWorktree: every existing path in tool_input/tool_response.
 - Writes `<worktree admin dir>/cos-owner` (line 1 = owner, line 2 = ISO time, line 3 = session id) and appends
   the admin dir to `<dirname $COS_HEARTBEAT_DIR>/.worktrees/<owner>` (stop.sh reads both).
-- Zero stdout, always exit 0 (fails open). Kill switch COS_WORKTREE_OWNER=0.
+- Zero stdout, always exit 0 (fails open).
 """
 import json, os, re, shlex, subprocess, sys, time
 
 OWNER = os.environ.get("COS_WORKER", "")
-if os.environ.get("COS_WORKTREE_OWNER", "1") == "0" or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", OWNER or "-"):
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", OWNER or "-"):
     sys.exit(0)
 
 

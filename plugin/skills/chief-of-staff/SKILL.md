@@ -51,7 +51,7 @@ Scripts run as `${CLAUDE_PLUGIN_ROOT}/skills/chief-of-staff/scripts/<name>.sh` (
 | `checkin.sh` | Pings `⟦CK⟧` to live workers silent > 30 min and idle ≤ 1 h |
 | `collect.sh` | Latest report of every worker (task file `## Reports`) |
 | `stop.sh` | Stop a worker: gates (DONE evidence, open asks, session log, own prefix; exit 7 missing `refs:`/steering or a Monitor still running, 8 the user typed in it recently, 9 an owned worktree not removed or locked), kill pid, close pane, set status + `closed:` |
-| `reap.sh` | Auto-close (`COS_REAP=1`): stops DONE, parked or dead workers idle ≥ `COS_REAP_IDLE_MIN` through `stop.sh`; never one the user typed in recently, a lead, or the chief |
+| `reap.sh` | Auto-close: stops DONE, parked or dead workers idle ≥ `COS_REAP_IDLE_MIN` through `stop.sh`; never one the user typed in recently, a lead, or the chief |
 | `asks.py` | Asks lifecycle: `list`, `check` (run each `check:`), `verify`, `close`, `sweep`; keeps NEEDS YOU true |
 | `ctx.py` | Context used per live session vs its handover point (`handoff_at`); WARN at 70 %, NEEDS-YOU at the point |
 | `steering-export.py` | Every turn the user typed in a session, verbatim with time, into `steering/<name>.md` for the successor (no LLM) |
@@ -61,7 +61,7 @@ Scripts run as `${CLAUDE_PLUGIN_ROOT}/skills/chief-of-staff/scripts/<name>.sh` (
 
 Libraries in `scripts/lib/`: `tasks.py` (task frontmatter), `cos-os.sh` (OS helpers), `lastturn.py` (last real turn of a transcript = idle source), `loadgate.py` (OFFLOAD bit with hysteresis), `handoff.py` (handover point per role).
 
-Hooks (`plugin/hooks/`, arm in sessions started after an update): heartbeat and check-in; `heavy-cap-guard` (heavy local commands ≤ `COS_MAX_HEAVY_LOCAL`); `agent-budget-guard` (live subagents ≤ `COS_MAX_LIVE_SUBAGENTS`, no new ones at OFFLOAD); `send-cold-guard` (no SendMessage to a cold session); `cold-cache-warn` (notes when the user types into a cold one); `worktree-owner` (stamps each worktree with the session that made it, for stop.sh exit 9); `context-handoff-guard` (at the handover point, a stop needs Resume Here); `ask-guard` (asks need `check:`/`evidence:`); `cos-reap` (runs `reap.sh` at session end when `COS_REAP=1`).
+Hooks (`plugin/hooks/`, arm in sessions started after an update): heartbeat and check-in; `heavy-cap-guard` (heavy local commands ≤ `COS_MAX_HEAVY_LOCAL`); `agent-budget-guard` (live subagents ≤ `COS_MAX_LIVE_SUBAGENTS`, no new ones at OFFLOAD); `send-cold-guard` (no SendMessage to a cold session); `cold-cache-warn` (notes when the user types into a cold one); `worktree-owner` (stamps each worktree with the session that made it, for stop.sh exit 9); `context-handoff-guard` (at the handover point, a stop needs Resume Here); `ask-guard` (asks need `check:`/`evidence:`); `cos-reap` (runs `reap.sh` at session end).
 
 Optional integrations print one `skip: <name> (<reason>)` line when off. Anything specific to one user's setup lives in the user layer, not here (see *User layer* below).
 
@@ -224,7 +224,7 @@ Detail: `references/tokens-and-sessions.md`.
 - **Verify before claiming.** "Done" needs a hash, a test count or a named check. Never batch-sweep statuses. Judge by the artifact.
 - **Idle is not done.** A silent worker is not finished; a live pid with quiet reports is slow, not dead.
 - **One-way doors need the user**: prod deploys, shared/remote DB writes, main pushes, outbound messages to anyone but the user, money, deletes. Tasks needing one carry `approved: false` until OK'd.
-- **Destroy needs the user's named go; intent is never the go.** A delete, terminate or destroy of a server, volume, database, bucket or account runs only after the user types a go that names that exact resource in reply to your question. A statement of intent, a scope clarification or a relayed message is not the go. A question about a resource gets facts only. Hook: `hooks/destroy-guard.py` (denies the commands; escape `# user-named-go: <id> <the user's words>` only with the user's exact words; routes `COS_DESTROY_HTTP_ROUTES`, off `COS_DESTROY_GUARD=0`).
+- **Destroy needs the user's named go; intent is never the go.** A delete, terminate or destroy of a server, volume, database, bucket or account runs only after the user types a go that names that exact resource in reply to your question. A statement of intent, a scope clarification or a relayed message is not the go. A question about a resource gets facts only. Hook: `hooks/destroy-guard.py` (denies the commands; escape `# user-named-go: <id> <the user's words>` only with the user's exact words; routes `COS_DESTROY_HTTP_ROUTES`).
 - **A broad instruction never opens a one-way door. The OK must name the step.** A generic "ok" or "go" covers only the numbered asks the user was just shown, each read as its narrowest option. File the named step as an ask, and say back exactly what the go was read as.
 - **No secret ever passes through a tool's output.** Put this line in every subagent brief. Check presence by name, pass values via env, never print, cat or grep a secret.
 - **A hook block is asked about once.** Do not retry the same thing in other forms; find another route and tell the user in one line.

@@ -7,13 +7,13 @@ Denies a NEW ask added to a chief-of-staff task file ($COS_DIR/tasks/<name>.md �
            (what to look at) line: an ask nobody can re-check goes stale unseen (scripts/asks.py re-checks them).
   login  — its `what:` line is a sign-in / log-in / OAuth / "my browser tab" step → denied unless the line carries
            `user-only: <what you tried, why only the user can do it>` (a passkey or 2FA on the user's own device).
-  config — its `what:` line is a dashboard / console / settings / env var / feature switch|flag / agent config /
+  config — its `what:` line is a dashboard / console / settings / env var / product setting / agent config /
            turn on / enable step → denied unless it names a hard gate (money, delete, customer message, ad account,
            legal, secret rotation, limits), asks the user to choose, or carries `user-only:`.
 Only `what:` lines that are not already in the file (Write) or in old_string (Edit) count, so status edits on an existing
 ask pass. Task dir: $COS_DIR/tasks ($COS_DIR from env, else from the agent-ops config via cos-env.sh); a file outside it
 is never checked. Active only when the agent-ops config exists (the cos-py.sh wrapper checks; it is the registered
-entry). Fails OPEN on any error. Kill switch COS_ASK_GUARD=0.
+entry). Fails OPEN on any error.
 """
 import json
 import os
@@ -46,7 +46,7 @@ LOGIN = re.compile(r"^\W*(one[- ](time )?|retry )?(google |github )?(sign|log)[ 
                    r"\b(my|the) (browser|chrome) (tab|pane|window)\b|\bbrowsers (pane|workspace|tab)\b|"
                    r"\bin (my|the) (tab|pane)\b|\bneeds your (login|sign-?in)\b|\bno (prod |dev )?login\b(?! page)|"
                    r"\bsigned-in session\b", re.I)
-CONFIG = re.compile(r"^\W*(turn on|enable|switch on|set up|create|tick|configure|give \S+ (dev |prod )?(key )?"
+CONFIG = re.compile(r"^\W*(turn on|enable|set up|create|tick|configure|give \S+ (dev |prod )?(key )?"
                     r"(permission|access)|send one test)\b|\b(env(ironment)? vars?|feature (switch|flag)|agent config)\b|"
                     r"\bsettings? ?(→|>|->)", re.I)
 HARD_GATE = re.compile(r"(\$|\bmoney\b|\bpay|\bprice|\bpricing\b|\btop[ -]?up\b|\bcredits?\b|\bcard\b|\bbilling\b|"
@@ -102,8 +102,6 @@ def verdict(what):
 
 
 def main():
-    if os.environ.get("COS_ASK_GUARD") == "0":
-        return
     data = json.load(sys.stdin)
     tool = data.get("tool_name")
     ti = data.get("tool_input") or {}

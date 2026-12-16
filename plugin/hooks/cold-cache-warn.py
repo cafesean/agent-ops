@@ -3,7 +3,7 @@
 
 Warns the user (systemMessage, shown to the user) when they type into a session whose prompt cache is cold: the next turn
 re-reads the whole context uncached. Warn only — never blocks, never edits the prompt. Silent when the cache is
-warm, the session has no real reply yet, or anything fails. Kill switch COS_COLD_WARN=0. Threshold COS_WG_COLD_MIN (60).
+warm, the session has no real reply yet, or anything fails. Threshold COS_WG_COLD_MIN (60).
 Active only when the agent-ops config exists (the cos-py.sh wrapper checks; it is the registered entry).
 """
 import json, os, sys
@@ -13,8 +13,6 @@ sys.path.insert(0, os.path.join(HERE, "..", "skills", "chief-of-staff", "scripts
 
 
 def main():
-    if os.environ.get("COS_COLD_WARN") == "0":
-        return
     import time
     import lastturn as LT
     tr = json.load(sys.stdin).get("transcript_path") or ""

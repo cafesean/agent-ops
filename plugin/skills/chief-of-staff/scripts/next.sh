@@ -11,7 +11,7 @@
 #   next.sh --src NAME     label the daemon.log line (default: manual)
 #   next.sh --no-queue     skip queue-run.sh (default: run it first, so queued tasks spawn every 20 min)
 # Order of one run: queue-run.sh → reap.sh (stop.sh DONE|PARKED for live workers that report it, every gate, never
-#   --force; --alert prints only NEW refusals; off: COS_REAP=0) → asks.py sweep (close asks of closed/superseded tasks,
+#   --force; --alert prints only NEW refusals) → asks.py sweep (close asks of closed/superseded tasks,
 #   run each ask's `check:`, so "Needs you" shows only asks still true; off: COS_ASK_SWEEP=0) → COS_NEXT_HOOK_CMD
 #   (optional user command, e.g. in $COS_USER_DIR/bin; gets --alert when this run has it; its stdout is ignored,
 #   a failure never stops the run) → plan.
@@ -44,8 +44,8 @@ while [ $# -gt 0 ]; do case "$1" in
 mkdir -p "$COS_DIR/missions"
 # The queue first: open tasks addressed to this machine get claimed + spawned (queue-run.sh prints only changes).
 [ "$QUEUE" = 0 ] || [ "${COS_QUEUE:-1}" = 0 ] || "$HERE/queue-run.sh" 2>/dev/null || true
-# Then the reaper: closes live workers that report DONE/PARKED (reap.sh keeps every stop.sh gate). Off: COS_REAP=0.
-[ "${COS_REAP:-1}" = 0 ] || [ ! -x "$HERE/reap.sh" ] || "$HERE/reap.sh" $([ "$ALERT" = 1 ] && echo --alert) 2>/dev/null || true
+# Then the reaper: closes live workers that report DONE/PARKED (reap.sh keeps every stop.sh gate).
+[ ! -x "$HERE/reap.sh" ] || "$HERE/reap.sh" $([ "$ALERT" = 1 ] && echo --alert) 2>/dev/null || true
 # Asks freshness: close asks of closed/superseded tasks + run each ask's `check:` before planning. Off: COS_ASK_SWEEP=0.
 [ "${COS_ASK_SWEEP:-1}" = 0 ] || [ ! -f "$HERE/asks.py" ] || cos_python "$HERE/asks.py" sweep >/dev/null 2>&1 || true
 # User hook: one optional command from the user layer per run (extra sweeps the plugin does not know about).

@@ -18,11 +18,10 @@
 # --schedule NAME  Stop-hook mode: if NAME is a stop candidate (DONE / parked), start ONE detached
 #                `reap.sh --only NAME` after COS_REAP_DELAY_S (240) s (marker $COS_DIR/.reap-pending-NAME); returns at once.
 # Wired: hooks/cos-reap.sh (Stop and SessionEnd; not a SessionEnd for /clear or resume); run it periodically (e.g. from next.sh or a cron) to catch panes killed without a Stop.
-# Off switch: COS_REAP=0. Every action is logged to $COS_DIR/reap.log. Test overrides: COS_REAP_SESSIONS_TSV, COS_REAP_STOP.
+# Every action is logged to $COS_DIR/reap.log. Test overrides: COS_REAP_SESSIONS_TSV, COS_REAP_STOP.
 set -euo pipefail
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$HERE/cos-env.sh"
-[ "${COS_REAP:-1}" != 0 ] || exit 0
 DRY=0 ALERT=0 ONLY= ENDED= SCHED= HOOKRUN=0
 while [ $# -gt 0 ]; do case "$1" in
   --dry-run) DRY=1; shift;; --alert) ALERT=1; shift;; --only) ONLY="$2"; shift 2;; --ended) ENDED="$2"; shift 2;;

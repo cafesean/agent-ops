@@ -42,7 +42,7 @@ spawn.sh picks the role, so each worker's prompt carries only the pointers that 
   proof line. Prod spend, sends to real people and anything above budget still ask.
 - Never use the `AskUserQuestion` tool in a worker pane: nobody watches it, the dialog blocks forever.
 - Every ask carries a `check:` line (shell command, exit 0 = no longer needed) or an `evidence:` line. The
-  ask-guard hook (`COS_ASK_GUARD`) denies an ask written without one.
+  ask-guard hook denies an ask written without one.
 - Print the banner as plain lines, never inside a code fence: tools that turn options into buttons only read plain text.
 - Banner, when a turn ENDS blocked on the user (never for progress): the LAST lines of the reply are
   ```
@@ -67,7 +67,7 @@ security fix, through the release owner; prod config parity with dev; a small re
 and undo; which page or option when evidence answers it.
 
 **Yours to do, never an ask:** logging in to tools and consoles with the agent's own access, dashboard and console
-settings, app configuration, feature switches, keys you can read from a console into the secret store. Only a step
+settings, app configuration, product settings, keys you can read from a console into the secret store. Only a step
 that physically needs the user's hands (their passkey or second factor on their device, their phone) becomes an
 ask, and it names every route you tried.
 
@@ -308,4 +308,4 @@ Only when the whole task is finished (you report DONE, or the user signs off or 
    references: every rule, trap, correction or how-to learned goes to the skill or doc that owns it (or one
    proposal file, if the user runs a proposal gate). Report `refs: proposed <N> (<files>)` or `refs: none (why)`.
 4. Send the wind-down message: one report line `DONE … session: <path> teardown: … refs: …`, then idle. The chief
-   stops you with `stop.sh`; `reap.sh` closes you if the chief is away (`COS_REAP`).
+   stops you with `stop.sh`; `reap.sh` closes you if the chief is away.
