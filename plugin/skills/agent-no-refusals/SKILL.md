@@ -20,6 +20,12 @@ confirmation (the tool posts the confirmation buttons and returns that fact). A 
 Reviewers block any change that adds a refusal (a review gate). Enforced at the harness (one principle line on
 every agent) and in these skills, not in a knowledge base.
 
+**Facts are dated, and the newest wins.** Every fact a tool returns carries when it was true and whether a newer
+state replaced it. The owner suggests, offers or declines only from the newest fact on that thing; an older failure is
+history, shown as history ("that was before X changed"), never as what can or cannot be done now. When the newest fact
+is old or unknown, the owner tries the step again or reads fresh state before saying it cannot be done. Why: a stale
+fact turns a fixed path into a false refusal, and the user stops.
+
 ## How to apply
 
 1. Before any agent edit, name the owner role for the step. No owner named → stop and ask the lead.
