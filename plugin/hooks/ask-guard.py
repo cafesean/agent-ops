@@ -6,7 +6,7 @@ Denies a NEW ask added to a chief-of-staff task file ($COS_DIR/tasks/<name>.md �
   nocheck — the new ask has no `check:` (shell command, run from $COS_DIR, exit 0 = no longer needed) or `evidence:`
            (what to look at) line: an ask nobody can re-check goes stale unseen (scripts/asks.py re-checks them).
   login  — its `what:` line is a sign-in / log-in / OAuth / "my browser tab" step → denied unless the line carries
-           `user-only: <what you tried, why only the user can do it>` (a passkey or 2FA on the user's own device).
+           `user-only: <what you tried, why only the user can do it>` (a passkey or 2FA on the user's own device). `<name>-only:` counts too.
   config — its `what:` line is a dashboard / console / settings / env var / product setting / agent config /
            turn on / enable step → denied unless it names a hard gate (money, delete, customer message, ad account,
            legal, secret rotation, limits), asks the user to choose, or carries `user-only:`.
@@ -41,7 +41,8 @@ def is_task_file(path):
     return os.path.realpath(os.path.dirname(path)) == os.path.realpath(os.path.join(d, "tasks"))
 
 WHAT = re.compile(r"^\s*-?\s*what:\s*(.+)$", re.M)
-ESCAPE = re.compile(r"user-only:\s*\S", re.I)
+# user-only:, or the same word with the user's own name (their other guards can write it that way); never read-only: and the like
+ESCAPE = re.compile(r"(?<![\w-])(?!(?:read|write|append|dev|prod|test|local)-)[a-z]+-only:\s*\S", re.I)
 LOGIN = re.compile(r"^\W*(one[- ](time )?|retry )?(google |github )?(sign|log)[ -]?(in|into)\b|\b(sign|log)[ -]?in(to)? once\b|"
                    r"\b(my|the) (browser|chrome) (tab|pane|window)\b|\bbrowsers (pane|workspace|tab)\b|"
                    r"\bin (my|the) (tab|pane)\b|\bneeds your (login|sign-?in)\b|\bno (prod |dev )?login\b(?! page)|"
