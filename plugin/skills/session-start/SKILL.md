@@ -40,6 +40,11 @@ Use the frontmatter and sections in [file format](references/file-format.md) —
 schema `session-update` maintains. Take goals from `$ARGUMENTS`; ask inline only if unclear.
 Fill `branch`, `projects`, `apps_touched` from the repo.
 
+Create the file so that an existing one is never replaced: `( set -C; cat > "$F" ) <<'E'` fails when the name is
+taken. Taken: pick another description that says what is different about this work, and try again. Never write over
+the file, and never test and write in one unguarded command. Why: similar work on one day gives similar names, and the
+folder may have no version history to restore from.
+
 ## Step 3: Register and confirm
 
 1. **Append** the filename as a new line to `$CURRENT_SESSION` (create if absent; never overwrite — other sessions may be active).
