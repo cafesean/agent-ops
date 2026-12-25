@@ -51,7 +51,7 @@ Exact formats and safe appending (quote bracketed paths, grep before retrying): 
 
 SDK Notes, Architecture Issues (with status), Context Documents, Lessons Learned (topics,
 applies-to, confidence, evidence), User Steering & Corrections (user's exact words; when `$COS_DIR/steering/<session name>.md` exists, run `python3 <chief-of-staff scripts>/steering-export.py <session name>` first and build this section from that file, one line per item with time, verbatim words and status; never from memory),
-Decisions (why + alternatives), Next Steps. Same reference file.
+Decisions (the reason in plain words + alternatives; an id or code alone is no record: search and a new reader need the words), Next Steps. Same reference file.
 
 ## Step 5: Frontmatter fields
 
