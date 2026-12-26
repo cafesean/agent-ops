@@ -10,6 +10,8 @@ Denies a NEW ask added to a chief-of-staff task file ($COS_DIR/tasks/<name>.md �
   config — its `what:` line is a dashboard / console / settings / env var / product setting / agent config /
            turn on / enable step → denied unless it names a hard gate (money, delete, customer message, ad account,
            legal, secret rotation, limits), asks the user to choose, or carries `user-only:`.
+One ask passes without a re-check line: a question that lives in a separate question app. Its row holds `needs: q_<id>` and
+`what: "in the app"`, and the app's own service says when it has ended.
 Only `what:` lines that are not already in the file (Write) or in old_string (Edit) count, so status edits on an existing
 ask pass. Task dir: $COS_DIR/tasks ($COS_DIR from env, else from the agent-ops config via cos-env.sh); a file outside it
 is never checked. Active only when the agent-ops config exists (the cos-py.sh wrapper checks; it is the registered
@@ -74,6 +76,10 @@ def new_whats(tool, ti):
     return out
 
 
+APP_ROW = re.compile(r"^\s*-?\s*needs:\s*[\"']?q_[0-9A-Z]{20,}[\"']?\s*$", re.M)
+APP_WORDS = "in the app"
+
+
 CHECKKEY = re.compile(r"^\s*-?\s*(check|evidence):\s*\S", re.M)
 
 
@@ -111,6 +117,8 @@ def main():
     nw = new_whats(tool, ti)
     hits = [(w, v) for w in nw for v in [verdict(w)] if v]
     nl = new_lines(tool, ti)
+    if APP_ROW.search(nl):   # only the row of the app: an ordinary ask added beside it is still read
+        nw = {w for w in nw if w.strip("\"'") != APP_WORDS}
     if not hits and nw and not CHECKKEY.search(nl):
         reason = ("ask-guard: every new ask needs a re-check line, or it keeps asking after it stops mattering. Add "
                   "ONE of: `check: \"<shell cmd, run from $COS_DIR, exit 0 = ask no longer needed, 1 = still needed>\"` "
