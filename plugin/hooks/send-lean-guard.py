@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""send-lean-guard — PreToolUse(SendMessage) hook.
+
+Why: a delivered message makes the receiver run a turn that re-reads its whole context (often hundreds of thousands
+of tokens), while the message text itself is tiny. The text is not the cost, the wake is. So the guard stops the
+messages that wake a session for nothing:
+
+  ack     the whole message is nothing but acknowledgement words ("ok", "ack", "thanks", "noted", "got it") — silence
+          = received. "ok, go ahead with A" carries a decision and passes.
+  noact   the sender says so itself: "no reply needed", "no action needed", "FYI only", "for your records".
+  route   a who-is-who broadcast ("New chief = …", "new captain = …", "captain is now …"): the CHIEF / CAPTAIN
+          files are the truth and every session re-reads them before it messages.
+
+The deny says where the line goes instead: the sender's own task file `## Reports` (the receiver reads it when it
+needs it). Nothing else is denied; no model call, no network.
+
+Fails OPEN on any error. Escape: `# wake-ok: <reason>` in the message, or COS_ALLOW_LEAN_SEND=1.
+"""
+import json
+import os
+import re
+import sys
+
+NOACT = re.compile(r"\b(no reply (?:is )?needed|no action (?:is )?needed|no reply required|no action required|"
+                   r"nothing for you to do|fyi only|for your records)\b", re.I)
+ROUTE = re.compile(r"^\s*(?:[\w.-]+\s*:\s*)?(?:new (?:[\w-]+ )?(?:chief|captain)\b|(?:the )?[\w-]+ (?:chief|captain) is now|"
+                   r"(?:chief|captain) is now)", re.I)
+ACK_WORD = r"(?:ack(?:nowledged)?|ok(?:ay)?|thanks?|thank you|noted|got it|roger|received|understood|👍|✅)"
+ACK = re.compile(r"^\s*(?:[\w.-]+(?:\s*(?:→|->)\s*[\w.-]+)?\s*:\s*)?(?:" + ACK_WORD + r"[\s.!,:;—-]*)+$", re.I)
+ROUTE_MAX = 400     # a longer message that opens with a routing line carries more; let it through
+
+
+def verdict(text):
+    s = (text or "").strip()
+    if not s:
+        return None
+    if NOACT.search(s):
+        return "noact"
+    if len(s) < ROUTE_MAX and ROUTE.search(s):
+        return "route"
+    if ACK.match(s):
+        return "ack"
+    return None
+
+
+WHY = {
+    "ack": "it is only an acknowledgement — silence means received",
+    "noact": "it says itself that the receiver need not reply or act",
+    "route": "it is a who-is-who broadcast — CHIEF / CAPTAIN / LEADS files are the truth and are re-read before messaging",
+}
+
+
+def main():
+    if os.environ.get("COS_ALLOW_LEAN_SEND") == "1":
+        return
+    data = json.load(sys.stdin)
+    if data.get("tool_name") != "SendMessage":
+        return
+    ti = data.get("tool_input") or {}
+    msg = ti.get("message") if "message" in ti else ti.get("content")
+    if not isinstance(msg, str) or re.search(r"#\s*wake-ok:\s*\S", msg):
+        return
+    v = verdict(msg)
+    if not v:
+        return
+    reason = (f"send-lean-guard: SendMessage denied — {WHY[v]}. Every message wakes the receiver into a turn that "
+              f"re-reads its whole context. Put the line in your task file ## Reports instead; the "
+              f"receiver reads it when it needs it (worker-rules § Messaging). If the receiver must act on it now, "
+              f"rewrite it as that action, or add `# wake-ok: <reason>`.")
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": reason,
+    }}))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        pass   # fail open
