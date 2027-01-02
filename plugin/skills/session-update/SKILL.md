@@ -8,11 +8,11 @@ model: sonnet
 
 One file tells everything about a session: what happened, what was decided, and what is open now. It is always good enough for a stranger to go on from, so there is no separate handover. A session can end or crash at any moment.
 
-**Who reads it:** the next session has this file and nothing else. It writes down what it had to look up or ask because you left it out, and the user reads that beside the name of your session. What is missing here the user has to say again. A file can pass every check and still fail: one named all its parts and left out what the user had said last, and the user found it by asking.
+**Who reads it:** the next session has this file and nothing else. What is missing here the user has to say again. A file can pass every check and still fail: one named all its parts and left out what the user had said last, and the user found it by asking.
 
-**When:** at every 200k tokens of context, when a piece of work is finished, and at the end. Run this command; do not write your own version of it from memory.
+**When:** at every 200k tokens of context, when a piece of work is finished, and at the end. Run this command, never your own version from memory.
 
-**Two calls, not ten.** Every call reads the whole context again; in a full session that is the cost, not the writing. Call one gathers the facts, call two writes everything of sections 2 to 5 at once, by one script. Nothing in between, and no second look at what you just wrote beyond the check in that same script.
+**Two calls, not ten.** Every call reads the whole context again; in a full session that is the cost, not the writing. Call one gathers the facts, call two writes everything of sections 2 to 5 at once, by one script. Nothing in between, no second look.
 
 ## 1. Call one: the facts
 ```bash
@@ -31,7 +31,7 @@ Call two writes what only you know: the reasons, what did not work, what was tur
 - **Lessons Learned**, and the other sections of the update format that apply.
 
 ## 4. Open now (replace each time)
-One section, at the end of the file, always true at this moment. Take git and the processes from call one.
+One section, at the end of the file, always true at this moment. Take git and the processes from call one. Its rows go into the next session's file word for word, so each says all of its matter; "see the list before" loses that list. What is open in your own `## Carried over` stays open there.
 
 ```markdown
 ## Open now — Resume Here
@@ -41,7 +41,7 @@ One section, at the end of the file, always true at this moment. Take git and th
 **Location / branch**: path, repository, branch, last commit, ahead or behind
 **Uncommitted**: each file and why, or `none (clean tree)`
 **Run and test it**: the command, the address, the login by name, how it is seen to work
-**Open tasks**: each with its state and next step; what was promised, by when
+**Open tasks**: one matter a row, with its id, state, next step, due time and who waits
 **The last talk**: the user's last topics, questions and ideas too, each with the answer you gave or `not answered yet`
 **Asks / steering**: open questions with who has to answer; what the user said that is not done yet
 **Waiting**: who waits for this session, and on whom it waits; open escalations
